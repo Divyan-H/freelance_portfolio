@@ -1,12 +1,14 @@
 # Divyan H portfolio
 
+Live: https://buildwithdivyan.vercel.app
+
 - Edit text or contact details in `build.js`, then run `node build.js`.
 - Commit and push: Vercel runs `node build.js` and redeploys; GitHub Actions runs the same checks.
 - Pages in `site/` are generated, so edit `build.js`, `site/style.css` or `site/main.js`.
 - `python tools/assets.py` remakes images and fonts from `assets/`.
 
 ## Before launch
-1. Buy buildwithdivyan.com (CONFIG.siteUrl is already set to it) and attach it to the Vercel project.
+1. Optional: buy buildwithdivyan.com and attach it to the Vercel project; links update on the next deploy.
 2. Optional: add `CONFIG.whatsapp` for a WhatsApp button.
 3. Deploys happen on every push to `main`.
 
