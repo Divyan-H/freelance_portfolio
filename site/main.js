@@ -23,7 +23,7 @@
     if (hero && !still && y < hero.offsetHeight + 200) hero.style.setProperty('--sy', y.toFixed(0));
   };
   addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(paint); } }, { passive: true });
-  paint();
+  requestAnimationFrame(paint);
 
   if (still || !('IntersectionObserver' in window)) return;
 
@@ -42,12 +42,15 @@
     });
   }), { rootMargin: '0px 0px -8% 0px' });
 
-  items.forEach(el => {
-    if (el.getBoundingClientRect().top < innerHeight * 0.92) return;
+  requestAnimationFrame(() => {
+    const fold = innerHeight * 0.92;
+    const below = items.filter(el => el.getBoundingClientRect().top >= fold); // all reads before any write
+    below.forEach(el => {
     const i = el.parentElement.matches('[data-stagger], .offers, .works') ? [...el.parentElement.children].indexOf(el) % 4 : 0;
     el.style.setProperty('--d', `${i * 90}ms`);
     el.classList.add('pre');
     io.observe(el);
+    });
   });
 
   // Project screenshots lean towards the pointer.

@@ -24,12 +24,12 @@ def cutout(path):
 
 
 me = cutout(os.path.join(SRC, "headshot.jpg"))
-for size in (900, 560):
+for size in (900, 660, 560):
     me.resize((size, size), Image.LANCZOS).save(os.path.join(OUT, f"divyan-h-{size}.webp"), quality=84, method=6)
 
 for name, out in [("messedup", "messed-up-game"), ("suhail", "mohamad-suhail-portfolio"), ("albert", "albert-digital-alchemy")]:
     im = Image.open(os.path.join(SRC, name + ".png")).convert("RGB")
-    for w in (1280, 640):
+    for w in (1280, 720):
         im.resize((w, round(im.height * w / im.width)), Image.LANCZOS).save(os.path.join(OUT, f"{out}-{w}.webp"), quality=80, method=6)
 
 # social share card

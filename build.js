@@ -16,6 +16,7 @@ const CONFIG = {
 
 const OUT = path.join(__dirname, 'site');
 const url = p => CONFIG.siteUrl + p;
+const CSS = fs.readFileSync(path.join(OUT, 'style.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/\n\s*/g, '\n').replace(/\n+/g, '\n');
 const PERSON = { '@id': url('/#divyan') };
 const AREA = ['United States', 'United Kingdom', 'Worldwide'];
 
@@ -111,7 +112,7 @@ const WORK = [
   },
 ];
 
-const img = (slug, alt, eager) => `<img src="/assets/${slug}-640.webp" srcset="/assets/${slug}-640.webp 640w, /assets/${slug}-1280.webp 1280w" sizes="(max-width: 800px) 92vw, 640px" width="1280" height="800" alt="${alt}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'}>`;
+const img = (slug, alt, eager) => `<img src="/assets/${slug}-720.webp" srcset="/assets/${slug}-720.webp 720w, /assets/${slug}-1280.webp 1280w" sizes="(max-width: 800px) calc(100vw - 40px), 640px" width="1280" height="800" alt="${alt}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'}>`;
 
 const workList = () => `<div class="works">${WORK.map(w => `
 <article class="work" data-reveal>
@@ -163,7 +164,7 @@ add({
     </div>
     <div class="me">
       <span class="giant" aria-hidden="true">DIVYAN</span>
-      <img src="/assets/divyan-h-900.webp" srcset="/assets/divyan-h-560.webp 560w, /assets/divyan-h-900.webp 900w" sizes="(max-width: 800px) 88vw, 560px" width="900" height="900" alt="Divyan H, freelance web and AI developer, in glasses and a black blazer" fetchpriority="high">
+      <img src="/assets/divyan-h-900.webp" srcset="/assets/divyan-h-560.webp 560w, /assets/divyan-h-660.webp 660w, /assets/divyan-h-900.webp 900w" sizes="(max-width: 800px) calc(100vw - 40px), 580px" width="900" height="900" alt="Divyan H, freelance web and AI developer, in glasses and a black blazer" fetchpriority="high">
     </div>
   </div>
 </section>
@@ -443,7 +444,8 @@ ${CONFIG.googleVerification ? `<meta name="google-site-verification" content="${
 <link rel="icon" href="/assets/icon.png">
 <link rel="apple-touch-icon" href="/assets/icon.png">
 <link rel="preload" href="/assets/anton.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="/style.css">
+<link rel="preload" href="/assets/urbanist.woff" as="font" type="font/woff" crossorigin>
+<style>${CSS}</style>
 <script src="/main.js" defer></script>
 <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })}</script>
 </head>
