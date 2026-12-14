@@ -4,6 +4,7 @@ Live: https://buildwithdivyan.vercel.app
 
 - Edit text or contact details in `build.js`, then run `node build.js`.
 - Commit and push: Vercel runs `node build.js` and redeploys; GitHub Actions runs the same checks.
+- Cloudflare: `npx wrangler deploy` (config in `wrangler.jsonc`). Set a `SITE_URL` build variable if Cloudflare hosts the main address.
 - Pages in `site/` are generated, so edit `build.js`, `site/style.css` or `site/main.js`.
 - `python tools/assets.py` remakes images and fonts from `assets/`.
 

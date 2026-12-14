@@ -7,3 +7,5 @@ site/**/*.html
 site/sitemap.xml
 site/robots.txt
 site/llms.txt
+.wrangler/
+site/_headers

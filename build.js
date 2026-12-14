@@ -3,9 +3,10 @@ const fs = require('fs');
 const path = require('path');
 
 const CONFIG = {
-  // Feeds canonical links, the sitemap and structured data. On Vercel this is the project's own production
-  // domain (your custom domain once attached), so it is always an address you control.
-  siteUrl: process.env.VERCEL_PROJECT_PRODUCTION_URL ? 'https://' + process.env.VERCEL_PROJECT_PRODUCTION_URL : 'https://buildwithdivyan.com',
+  // The one address search engines should index (canonical links, sitemap, structured data).
+  // Set a SITE_URL build variable on any host to change it, for example once a custom domain is attached.
+  siteUrl: process.env.SITE_URL || (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? 'https://' + process.env.VERCEL_PROJECT_PRODUCTION_URL : 'https://buildwithdivyan.vercel.app'),
   email: 'h.divyan7@gmail.com',
   whatsapp: '',   // e.g. '919876543210' (country code, no +) adds WhatsApp buttons
   googleVerification: '', // Search Console HTML-tag token
@@ -475,6 +476,9 @@ write('llms.txt', `# Divyan H\n\n> Freelance web and AI developer building websi
 fs.writeFileSync(path.join(__dirname, 'vercel.json'), JSON.stringify({ buildCommand: 'node build.js', outputDirectory: 'site', framework: null, trailingSlash: true, headers: [
   { source: '/assets/(.*)', headers: [{ key: 'Cache-Control', value: 'public, max-age=2592000' }] },
   { source: '/(.*)', headers: [{ key: 'X-Content-Type-Options', value: 'nosniff' }, { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' }] }] }, null, 2));
+
+// Cloudflare reads response headers from this file (Vercel uses vercel.json above).
+write('_headers', '/assets/*\n  Cache-Control: public, max-age=2592000\n\n/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n');
 
 // ---------- checks ----------
 const problems = [];

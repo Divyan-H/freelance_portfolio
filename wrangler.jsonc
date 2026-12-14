@@ -1,0 +1,11 @@
+// Cloudflare Workers static site. `npx wrangler deploy` builds with build.js, then uploads site/.
+{
+  "name": "buildwithdivyan",
+  "compatibility_date": "2026-12-01",
+  "build": { "command": "node build.js" },
+  "assets": {
+    "directory": "./site",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  }
+}
