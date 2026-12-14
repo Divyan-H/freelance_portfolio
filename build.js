@@ -4,9 +4,8 @@ const path = require('path');
 
 const CONFIG = {
   // The one address search engines should index (canonical links, sitemap, structured data).
-  // Set a SITE_URL build variable on any host to change it, for example once a custom domain is attached.
-  siteUrl: process.env.SITE_URL || (process.env.VERCEL_PROJECT_PRODUCTION_URL
-    ? 'https://' + process.env.VERCEL_PROJECT_PRODUCTION_URL : 'https://buildwithdivyan.vercel.app'),
+  // Every copy of the site (Cloudflare, Vercel) points here. A SITE_URL build variable overrides it.
+  siteUrl: process.env.SITE_URL || 'https://buildwithdivyan.com',
   email: 'h.divyan7@gmail.com',
   whatsapp: '',   // e.g. '919876543210' (country code, no +) adds WhatsApp buttons
   googleVerification: '', // Search Console HTML-tag token

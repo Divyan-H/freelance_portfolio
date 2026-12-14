@@ -1,15 +1,15 @@
 # Divyan H portfolio
 
-Live: https://buildwithdivyan.vercel.app
+Live: https://buildwithdivyan.com
 
 - Edit text or contact details in `build.js`, then run `node build.js`.
 - Commit and push: Vercel runs `node build.js` and redeploys; GitHub Actions runs the same checks.
-- Cloudflare: `npx wrangler deploy` (config in `wrangler.jsonc`). Set a `SITE_URL` build variable if Cloudflare hosts the main address.
+- Cloudflare: `npx wrangler deploy` (config in `wrangler.jsonc`).
 - Pages in `site/` are generated, so edit `build.js`, `site/style.css` or `site/main.js`.
 - `python tools/assets.py` remakes images and fonts from `assets/`.
 
 ## Before launch
-1. Optional: buy buildwithdivyan.com and attach it to the Vercel project; links update on the next deploy.
+1. Main address: buildwithdivyan.com (on Cloudflare). Canonical links and the sitemap point there.
 2. Optional: add `CONFIG.whatsapp` for a WhatsApp button.
 3. Deploys happen on every push to `main`.
 
