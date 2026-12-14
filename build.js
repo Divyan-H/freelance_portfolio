@@ -6,7 +6,7 @@ const CONFIG = {
   // The one address search engines should index (canonical links, sitemap, structured data).
   // Every copy of the site (Cloudflare, Vercel) points here. A SITE_URL build variable overrides it.
   siteUrl: process.env.SITE_URL || 'https://buildwithdivyan.com',
-  email: 'h.divyan7@gmail.com',
+  email: 'contact@buildwithdivyan.com',
   whatsapp: '',   // e.g. '919876543210' (country code, no +) adds WhatsApp buttons
   googleVerification: '', // Search Console HTML-tag token
   linkedin: 'https://www.linkedin.com/in/h-divyan/',
@@ -22,13 +22,27 @@ const AREA = ['United States', 'United Kingdom', 'Worldwide'];
 
 const ext = (href, text, cls = '') => `<a${cls ? ` class="${cls}"` : ''} href="${href}" target="_blank" rel="noopener">${text}</a>`;
 
+// A ready-to-send draft: the visitor only adds their details and presses send.
+const MAIL_SUBJECT = encodeURIComponent('Project enquiry');
+const MAIL_BODY = encodeURIComponent('Hi Divyan,\r\n\r\nMy business:\r\nWhat I need help with:\r\nTimeline:\r\n\r\nThanks,\r\n');
+const MAILTO = `mailto:${CONFIG.email}?subject=${MAIL_SUBJECT}&amp;body=${MAIL_BODY}`;
+
+// The address in plain text, plus webmail links for visitors with no mail app set up.
+function emailLine() {
+  if (!CONFIG.email) return '';
+  const to = encodeURIComponent(CONFIG.email);
+  const gmail = `https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=${to}&amp;su=${MAIL_SUBJECT}&amp;body=${MAIL_BODY}`;
+  const outlook = `https://outlook.live.com/mail/0/deeplink/compose?to=${to}&amp;subject=${MAIL_SUBJECT}&amp;body=${MAIL_BODY}`;
+  return `<p class="mail-line">Or email <a href="${MAILTO}" data-copy="${CONFIG.email}">${CONFIG.email}</a><br>Write it in ${ext(gmail, 'Gmail')} or ${ext(outlook, 'Outlook')}</p>`;
+}
+
 function contactButtons() {
   const list = [];
-  if (CONFIG.email) list.push(`<a class="btn" href="mailto:${CONFIG.email}?subject=Project%20enquiry" data-copy="${CONFIG.email}">Email me</a>`);
+  if (CONFIG.email) list.push(`<a class="btn" href="${MAILTO}" data-copy="${CONFIG.email}">Email me</a>`);
   if (CONFIG.whatsapp) list.push(ext(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent('Hi Divyan, I have a project.')}`, 'WhatsApp me', 'btn ghost'));
   list.push(ext(CONFIG.linkedin, 'Message on LinkedIn', 'btn ghost'));
   list.push(ext(CONFIG.instagram, 'DM on Instagram', 'btn ghost'));
-  return `<div class="actions">${list.join('')}</div><p class="copied" role="status"></p>`;
+  return `<div class="actions">${list.join('')}</div>${emailLine()}<p class="copied" role="status"></p>`;
 }
 
 // ---------- proof behind the sales claims (published research, not promises) ----------

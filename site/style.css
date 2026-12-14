@@ -41,7 +41,7 @@ nav .btn.small:hover { color: var(--ink); }
 .btn.dark-solid { background: var(--ink); border-color: var(--ink); color: var(--white); }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; }
 
-/* hero: the giant word sits behind the head, as in the reels */
+/* hero: the giant word starts above the head, then slides behind it on scroll */
 .hero { position: relative; overflow: hidden; padding: 0; color: var(--white); background: linear-gradient(180deg, var(--lit), var(--blue)); }
 .hero::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, rgba(11,26,58,.14) 0, rgba(11,26,58,0) 45px, rgba(255,255,255,.08) 70px, rgba(11,26,58,.14) 110px); }
 .hero-grid { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end; gap: 24px; min-height: 640px; }
@@ -49,9 +49,9 @@ nav .btn.small:hover { color: var(--ink); }
 .hero .lead { font-size: 1.25rem; max-width: 34ch; color: var(--ink); font-weight: 700; }
 .hero h1 { color: var(--ink); }
 .hero .btn.ghost { color: var(--ink); }
-.me { position: relative; container-type: inline-size; width: min(100%, 580px); justify-self: end; z-index: 1; }
-.me img { position: relative; width: 100%; animation: rise .7s cubic-bezier(.2,.8,.2,1) both; }
-.giant { position: absolute; top: 3%; left: 0; width: 100%; text-align: center; font-family: Bowlby, Anton, sans-serif; font-size: 23cqw; line-height: 1; color: var(--white); animation: pop .5s ease-out both; }
+.me { position: relative; container-type: inline-size; width: min(100%, 580px); justify-self: end; z-index: 1; margin-top: 16px; }
+.me img { position: relative; width: 100%; margin-top: 14cqw;animation: rise .7s cubic-bezier(.2,.8,.2,1) both; }
+.giant { position: absolute; top: 0; left: 0; width: 100%; text-align: center; font-family: Bowlby, Anton, sans-serif; font-size: 23cqw; line-height: 1; color: var(--white); animation: pop .5s ease-out both; }
 @keyframes rise { from { transform: translateY(24px); } }
 @keyframes pop { from { transform: scale(1.12); } }
 
@@ -151,6 +151,8 @@ cite { font-style: normal; font-size: .9rem; color: #46577a; }
 .trust p:last-child { margin: 0; font-weight: 800; }
 .chips { display: flex; flex-wrap: wrap; gap: 10px; }
 .chips span { padding: 6px 14px; border-radius: 999px; background: var(--white); border: 1px solid var(--line); font-weight: 700; }
+.mail-line { margin: 18px 0 0; overflow-wrap: anywhere; }
+.mail-line a { color: inherit; font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
 .copied { margin: 14px 0 0; min-height: 1.6em; }
 
 /* ---------- motion (transform and opacity only, so it stays smooth) ---------- */
@@ -178,7 +180,7 @@ nav a:not(.btn):hover::after { transform: scaleX(1); }
 .rise .w { display: inline-block; overflow: hidden; vertical-align: top; padding: .04em 0 .02em; }
 .rise .w > span { display: inline-block; animation: up .8s var(--ease) both; animation-delay: calc(var(--i) * 80ms); }
 @keyframes up { from { transform: translateY(105%); } }
-.giant { translate: 0 calc(var(--sy, 0) * .32px); }
+.giant { translate: 0 min(calc(var(--sy, 0) * .8px), 30cqw); }
 .me img { translate: 0 calc(var(--sy, 0) * -.04px); }
 .hero-copy { translate: 0 calc(var(--sy, 0) * .12px); }
 
